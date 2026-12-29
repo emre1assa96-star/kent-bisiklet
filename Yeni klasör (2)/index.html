@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kent Bisiklet Kiralama</title>
+<meta name="claude:search" content="Kent Bisiklet Kiralama: istasyon görevlisi için bisiklet kiralama paneli. Kart numarasıyla kiralama başlatılır, teslimde süreye göre ücret kesilir, bakiye yüklenir, yeni kart eklenir, aktif kiralamalar listelenir. Sade, kart tabanlı bir arayüz. Belediye bisiklet paylaşım sistemi gibi çalışır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Kent Bisiklet Kiralama</h1>
+  <p class="sub">İstasyon görevlisi paneli</p>
+
+  <div class="rules">
+    <b>Tarife:</b> İlk 30 dakika 15 TL, sonrasında başlanan her 15 dakika 7 TL (süre yukarı yuvarlanır).
+    <b>Kural:</b> Bakiyesi 20 TL’nin altındaki karta kiralama başlatılmaz. Bakiye eksiye düşmez.
+  </div>
+
+  <div id="msg" role="status"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1) Kiralama başlat</h2>
+      <label for="k1">Kart numarası</label>
+      <input id="k1" inputmode="numeric" placeholder="örn. 5501">
+      <label for="i1">İstasyon</label>
+      <select id="i1"></select>
+      <button id="b1">Kiralamayı başlat</button>
+    </div>
+    <div class="card">
+      <h2>2) Bisiklet teslim al</h2>
+      <label for="k2">Kart numarası</label>
+      <input id="k2" inputmode="numeric" placeholder="örn. 5501">
+      <label for="i2">Teslim istasyonu</label>
+      <select id="i2"></select>
+      <label for="s2">Süre (dk), isteğe bağlı</label>
+      <input id="s2" type="number" min="0" placeholder="Boşsa gerçek süre kullanılır">
+      <div class="hint">Deneme için süreyi elle yazabilirsin (örn. 70).</div>
+      <button id="b2">Teslim al</button>
+    </div>
+    <div class="card">
+      <h2>3) Bakiye yükle</h2>
+      <label for="k3">Kart numarası</label>
+      <input id="k3" inputmode="numeric" placeholder="örn. 5501">
+      <label for="m3">Tutar (TL)</label>
+      <input id="m3" type="number" min="1" placeholder="örn. 50">
+      <button id="b3">Yükle</button>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <h2>4) Yeni kart ekle</h2>
+      <label for="k4">Yeni kart numarası</label>
+      <input id="k4" inputmode="numeric" placeholder="4 ile 10 haneli rakam, örn. 5504">
+      <label for="m4">Başlangıç bakiyesi (TL), isteğe bağlı</label>
+      <input id="m4" type="number" min="0" placeholder="Boşsa 0 TL">
+      <div class="hint">Kiralama için bakiyenin en az 20 TL olması gerekir.</div>
+      <button id="b4">Kartı ekle</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Aktif kiralamalar (<span id="aktifSayi">0</span>)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Kart</th><th>Alınan istasyon</th><th>Başlangıç</th><th>Geçen süre</th><th>Şu anki ücret</th></tr></thead>
+      <tbody id="aktif"></tbody>
+    </table></div>
+  </div>
+
+  <div class="grid tables">
+    <div class="card">
+      <h2>Kartlar</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Kart</th><th>Bakiye</th><th>Borç</th><th>Durum</th></tr></thead>
+        <tbody id="kartlar"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>İstasyonlar (<span id="toplam"></span> bisiklet)</h2>
+      <div class="ist" id="ist"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
